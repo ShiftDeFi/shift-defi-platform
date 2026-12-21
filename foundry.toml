@@ -14,6 +14,17 @@ libraries = [
     "contracts/libraries/Codec.sol:Codec:0x4efBDFd9148031DbCA1aAB0DD1Cb66548d6660b6",
 ]
 
+# The dev suite on Ethereum. Built under --via-ir, as deployments are, into its
+# own artifact directories so linked addresses never leak into another profile.
+[profile.ethereum-dev]
+via_ir = true
+out = "out/ethereum-dev"
+cache_path = "cache/ethereum-dev"
+libraries = [
+    "contracts/libraries/Common.sol:Common:0x75ecD786c0f534B259A78Cd7f7A25a172CC66b93",
+    "contracts/libraries/Codec.sol:Codec:0x35b446D1b2c7637d171c9B1b453793A59a1549F7",
+]
+
 [profile.base]
 libraries = [
     "contracts/libraries/Common.sol:Common:0x2Dff179007E602148C6e92ea6eBAA7A04Ab9Aef3",

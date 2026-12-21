@@ -184,7 +184,7 @@ contract ContainerAgentReportWithdrawTest is ContainerAgentBaseTest {
             IBridgeAdapter.BridgeInstruction[] memory bridgeInstructions
         ) = _prepareReportData(bridgedTokens, bridgedAmounts);
 
-        vm.expectRevert(abi.encodeWithSelector(IContainer.WhitelistedTokensOnBalance.selector, address(notion)));
+        vm.expectRevert(IContainer.WhitelistedTokensOnBalance.selector);
         vm.prank(roles.operator);
         containerAgent.reportWithdrawal(messageInstruction, bridgeAdapters, bridgeInstructions);
     }

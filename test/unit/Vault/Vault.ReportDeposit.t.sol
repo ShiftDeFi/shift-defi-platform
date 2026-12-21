@@ -67,7 +67,7 @@ contract VaultReportDepositTest is VaultBaseTest {
 
     function test_RevertIf_ReportDeposit_NotContainer() public {
         vm.prank(users.alice);
-        vm.expectRevert(abi.encodeWithSelector(IVault.NotContainer.selector, users.alice));
+        vm.expectRevert(IVault.NotContainer.selector);
         vault.reportDeposit(IVault.ContainerReport({nav0: 0, nav1: 0}), 0);
     }
 

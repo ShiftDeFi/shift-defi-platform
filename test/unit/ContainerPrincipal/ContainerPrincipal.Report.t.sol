@@ -204,7 +204,7 @@ contract ContainerPrincipalReportTest is ContainerPrincipalBaseTest {
         containerPrincipal.claim(address(bridgeAdapter), address(dai));
 
         vm.prank(roles.operator);
-        vm.expectRevert(abi.encodeWithSelector(IContainer.WhitelistedTokensOnBalance.selector, address(dai)));
+        vm.expectRevert(IContainer.WhitelistedTokensOnBalance.selector);
         containerPrincipal.reportDeposit();
     }
 
@@ -286,7 +286,7 @@ contract ContainerPrincipalReportTest is ContainerPrincipalBaseTest {
         _whitelistToken(address(containerPrincipal), address(dai));
         dai.mint(address(containerPrincipal), vault.minDepositBatchSize());
 
-        vm.expectRevert(abi.encodeWithSelector(IContainer.WhitelistedTokensOnBalance.selector, address(notion)));
+        vm.expectRevert(IContainer.WhitelistedTokensOnBalance.selector);
         vm.prank(roles.operator);
         containerPrincipal.reportWithdrawal();
     }

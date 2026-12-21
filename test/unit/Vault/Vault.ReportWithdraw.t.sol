@@ -60,7 +60,7 @@ contract VaultReportWithdrawTest is VaultBaseTest {
 
     function test_RevertIf_ReportWithdraw_NotContainer() public {
         vm.prank(users.alice);
-        vm.expectRevert(abi.encodeWithSelector(IVault.NotContainer.selector, users.alice));
+        vm.expectRevert(IVault.NotContainer.selector);
         vault.reportWithdraw(1000 * 1e18);
     }
 
